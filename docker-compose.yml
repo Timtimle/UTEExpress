@@ -1,0 +1,35 @@
+# Dựng nhanh CSDL bằng Docker, chỉ bật đúng loại cần dùng:
+#   docker compose up -d mysql
+#   docker compose up -d postgres
+#   docker compose up -d sqlserver
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: uteexpress
+    ports: ["3306:3306"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: "123456"
+      POSTGRES_DB: uteexpress
+    ports: ["5432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+
+  # SQL Server không tự tạo CSDL, sau khi bật hãy chạy thêm:
+  #   docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -C -U sa -P Ute@123456 -Q "CREATE DATABASE uteexpress"
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Ute@123456"
+    ports: ["1433:1433"]
+    volumes: ["sqlserver-data:/var/opt/mssql"]
+
+volumes:
+  mysql-data:
+  postgres-data:
+  sqlserver-data:
