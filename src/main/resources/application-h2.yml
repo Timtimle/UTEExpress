@@ -1,0 +1,6 @@
+# Chạy thử không cần cài CSDL. Dữ liệu mất khi tắt ứng dụng.
+spring:
+  datasource:
+    url: jdbc:h2:mem:uteexpress;DB_CLOSE_DELAY=-1
+    username: sa
+    password:

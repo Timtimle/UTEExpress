@@ -1,0 +1,70 @@
+# ====== UTEExpress ======
+# Chọn CSDL tại đây: mysql | postgres | sqlserver | h2
+# (h2 chạy trong bộ nhớ, không cần cài gì, dùng để xem thử nhanh)
+spring:
+  application:
+    name: UTEExpress
+  profiles:
+    active: sqlserver
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+  jpa:
+    open-in-view: true          # cho phép JSP đọc quan hệ LAZY
+    hibernate:
+      ddl-auto: update          # tự tạo/cập nhật bảng
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+  servlet:
+    multipart:
+      max-file-size: 20MB       # FileStorageService giới hạn mỗi ảnh 5 MB và báo lỗi dễ hiểu
+      max-request-size: 25MB
+  # Gmail SMTP dùng App Password (không dùng mật khẩu đăng nhập Gmail).
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your-email@gmail.com
+    password: ${GMAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+  servlet:
+    session:
+      tracking-modes: cookie    # không gắn ;jsessionid vào URL
+
+app:
+  base-url: http://localhost:8080
+  upload-dir: uploads
+  seed-demo: true               # tạo dữ liệu mẫu khi CSDL còn trống
+  mail-from: your-email@gmail.com
+  jwt:
+    # Khi triển khai thật: đặt biến môi trường JWT_SECRET (tối thiểu 32 ký tự)
+    secret: ${JWT_SECRET:uteexpress-dev-secret-change-me-in-production-2026}
+    expiration-minutes: 480
+    cookie-name: UTE_TOKEN
+    cookie-secure: false        # đổi thành true khi chạy HTTPS
+  otp:
+    ttl-minutes: 5
+    max-attempts: 5
+    resend-seconds: 60
+  fee:
+    volumetric-divisor: 5       # (dài x rộng x cao cm) / 5 = gram quy đổi
+    free-cod-up-to: 1000000
+    cod-per-mille: 8            # 0,8% phần COD vượt mức miễn phí
+    free-insurance-up-to: 1000000
+    insurance-per-mille: 5      # 0,5% phần giá trị vượt mức miễn phí
+    max-delivery-attempts: 3

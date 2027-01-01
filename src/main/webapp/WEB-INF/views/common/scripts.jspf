@@ -1,0 +1,22 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<div id="toasts" role="status"></div>
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-4">
+                <h2 id="confirmTitle">Xác nhận thao tác</h2>
+                <p data-message></p>
+                <button type="button" class="btn btn-primary" data-accept>Đồng ý</button>
+                <button type="button" class="btn btn-line" data-bs-dismiss="modal">Quay lại</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="${ctx}/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+<script src="${ctx}/webjars/sockjs-client/1.5.1/sockjs.min.js"></script>
+<script src="${ctx}/webjars/stomp-websocket/2.3.4/stomp.min.js"></script>
+<script src="${ctx}/webjars/jsbarcode/3.12.1/dist/JsBarcode.all.min.js"></script>
+<script src="${ctx}/js/app.js"></script>
+<script src="${ctx}/js/realtime.js"></script>
+</body>
+</html>

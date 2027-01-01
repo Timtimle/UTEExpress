@@ -1,0 +1,11 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%-- Phân trang cho biến "result" (Page của Spring Data). pageQuery giữ lại các điều kiện lọc. --%>
+<c:if test="${result.totalPages > 1}">
+    <nav class="pager" aria-label="Phân trang">
+        <span class="soft num">Trang ${result.number + 1} trên ${result.totalPages}, tổng ${result.totalElements} mục</span>
+        <span>
+            <c:if test="${result.hasPrevious()}"><a class="btn btn-line" rel="prev" href="${fn:escapeXml(pageQuery)}page=${result.number - 1}">Trang trước</a></c:if>
+            <c:if test="${result.hasNext()}"><a class="btn btn-line" rel="next" href="${fn:escapeXml(pageQuery)}page=${result.number + 1}">Trang sau</a></c:if>
+        </span>
+    </nav>
+</c:if>

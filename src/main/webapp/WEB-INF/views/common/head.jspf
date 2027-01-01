@@ -1,0 +1,15 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="ctx" content="${ctx}">
+    <meta name="user-id" content="${me.id}">
+    <meta name="_csrf" content="${_csrf.token}">
+    <title><c:out value="${pageTitle}"/> | UTEExpress</title>
+    <link rel="icon" href="${ctx}/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="${ctx}/webjars/bootstrap/5.3.8/css/bootstrap.min.css">
+    <link rel="stylesheet" href="${ctx}/webjars/tabler__icons-webfont/3.35.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="${ctx}/css/app.css">
+</head>

@@ -1,0 +1,11 @@
+# SQL Server 2017+. Cần tạo CSDL trước: CREATE DATABASE uteexpress;
+# và bật TCP/IP cổng 1433 trong SQL Server Configuration Manager.
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=uteexpress;encrypt=true;trustServerCertificate=true
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:Ute@123456}
+  jpa:
+    properties:
+      hibernate:
+        use_nationalized_character_data: true   # cột chuỗi là NVARCHAR để lưu tiếng Việt

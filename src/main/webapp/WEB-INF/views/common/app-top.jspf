@@ -1,0 +1,65 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="/WEB-INF/views/common/head.jspf" %>
+<body class="role-${me.role}">
+<div class="app">
+    <aside class="side" id="side">
+        <a class="brand" href="${ctx}/"><img src="${ctx}/img/favicon.svg" alt="">UTEExpress</a>
+        <ul class="side-nav">
+            <c:choose>
+            <c:when test="${me.role == 'CUSTOMER'}">
+                <li><a class="${path == '/customer' ? 'active' : ''}" href="${ctx}/customer"><i class="ti ti-home" aria-hidden="true"></i>Tổng quan</a></li>
+                <li><a class="${path == '/customer/shipments/new' ? 'active' : ''}" href="${ctx}/customer/shipments/new"><i class="ti ti-plus" aria-hidden="true"></i>Tạo vận đơn</a></li>
+                <li><a class="${path == '/customer/shipments' or fn:startsWith(path, '/shipments') ? 'active' : ''}" href="${ctx}/customer/shipments"><i class="ti ti-package" aria-hidden="true"></i>Vận đơn của tôi</a></li>
+                <li><a class="${path == '/customer/cod' ? 'active' : ''}" href="${ctx}/customer/cod"><i class="ti ti-cash" aria-hidden="true"></i>Tiền thu hộ</a></li>
+            </c:when>
+            <c:when test="${me.role == 'MANAGER'}">
+                <li><a class="${path == '/manager' ? 'active' : ''}" href="${ctx}/manager"><i class="ti ti-home" aria-hidden="true"></i>Tổng quan</a></li>
+                <li><a class="${fn:startsWith(path, '/manager/shipments') or fn:startsWith(path, '/shipments') ? 'active' : ''}" href="${ctx}/manager/shipments"><i class="ti ti-clipboard-list" aria-hidden="true"></i>Điều phối đơn</a></li>
+                <li><a class="${fn:startsWith(path, '/manager/trips') ? 'active' : ''}" href="${ctx}/manager/trips"><i class="ti ti-truck-delivery" aria-hidden="true"></i>Trung chuyển</a></li>
+                <li><a class="${path == '/manager/cash' ? 'active' : ''}" href="${ctx}/manager/cash"><i class="ti ti-cash" aria-hidden="true"></i>Đối soát tiền</a></li>
+                <li><a class="${fn:startsWith(path, '/manager/shippers') ? 'active' : ''}" href="${ctx}/manager/shippers"><i class="ti ti-users" aria-hidden="true"></i>Nhân viên giao nhận</a></li>
+            </c:when>
+            <c:when test="${me.role == 'SHIPPER'}">
+                <li><a class="${path == '/shipper/tasks' ? 'active' : ''}" href="${ctx}/shipper/tasks"><i class="ti ti-clipboard-list" aria-hidden="true"></i>Việc cần làm</a></li>
+                <li><a class="${path == '/shipper/cash' ? 'active' : ''}" href="${ctx}/shipper/cash"><i class="ti ti-cash" aria-hidden="true"></i>Tiền đang giữ</a></li>
+                <li><a class="${path == '/shipper/history' or fn:startsWith(path, '/shipments') ? 'active' : ''}" href="${ctx}/shipper/history"><i class="ti ti-package" aria-hidden="true"></i>Đơn đã xử lý</a></li>
+            </c:when>
+            <c:when test="${me.role == 'ADMIN'}">
+                <li><a class="${path == '/admin' ? 'active' : ''}" href="${ctx}/admin"><i class="ti ti-home" aria-hidden="true"></i>Tổng quan</a></li>
+                <li><a class="${fn:startsWith(path, '/admin/shipments') or fn:startsWith(path, '/shipments') ? 'active' : ''}" href="${ctx}/admin/shipments"><i class="ti ti-package" aria-hidden="true"></i>Vận đơn</a></li>
+                <li><a class="${fn:startsWith(path, '/admin/users') ? 'active' : ''}" href="${ctx}/admin/users"><i class="ti ti-users" aria-hidden="true"></i>Tài khoản</a></li>
+                <li><a class="${fn:startsWith(path, '/admin/branches') ? 'active' : ''}" href="${ctx}/admin/branches"><i class="ti ti-building-warehouse" aria-hidden="true"></i>Bưu cục</a></li>
+                <li><a class="${fn:startsWith(path, '/admin/pricing') or fn:startsWith(path, '/admin/packages') ? 'active' : ''}" href="${ctx}/admin/pricing"><i class="ti ti-receipt-2" aria-hidden="true"></i>Gói và bảng giá</a></li>
+                <li><a class="${fn:startsWith(path, '/admin/vouchers') ? 'active' : ''}" href="${ctx}/admin/vouchers"><i class="ti ti-ticket" aria-hidden="true"></i>Mã giảm giá</a></li>
+            </c:when>
+            </c:choose>
+        </ul>
+    </aside>
+    <div>
+        <header class="top">
+            <button class="btn btn-line d-lg-none" type="button" data-toggle-side aria-controls="side" aria-expanded="false" aria-label="Mở menu"><i class="ti ti-menu-2 m-0"></i></button>
+            <form action="${ctx}/shipments/find" method="get" role="search">
+                <i class="ti ti-search" aria-hidden="true"></i>
+                <input class="form-control" type="search" name="code" placeholder="Quét hoặc nhập mã vận đơn" aria-label="Mã vận đơn" required>
+            </form>
+            <span class="top-place"><c:out value="${me.branchName}"/></span>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a class="bell" href="${ctx}/notifications" aria-label="Thông báo"><i class="ti ti-bell" aria-hidden="true"></i><c:if test="${unseen > 0}"><span>${unseen}</span></c:if></a>
+                <div class="dropdown">
+                    <button class="me" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <c:choose>
+                            <c:when test="${not empty me.avatar}"><img class="avatar" src="${ctx}${fn:escapeXml(me.avatar)}" alt=""></c:when>
+                            <c:otherwise><span class="avatar" aria-hidden="true"><c:out value="${me.initial}"/></span></c:otherwise>
+                        </c:choose>
+                        <span class="d-none d-md-inline"><c:out value="${me.fullName}"/></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="px-3 py-1 soft">${me.role.label}</div>
+                        <a class="dropdown-item" href="${ctx}/profile">Hồ sơ và mật khẩu</a>
+                        <form action="${ctx}/logout" method="post"><input type="hidden" name="_csrf" value="${_csrf.token}"><button class="dropdown-item" type="submit">Đăng xuất</button></form>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="work">
+            <%@ include file="/WEB-INF/views/common/flash.jspf" %>

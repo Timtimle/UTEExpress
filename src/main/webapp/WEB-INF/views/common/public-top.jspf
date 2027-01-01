@@ -1,0 +1,28 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="/WEB-INF/views/common/head.jspf" %>
+<body>
+<header class="site-head">
+    <nav class="navbar navbar-expand-lg py-0">
+        <div class="container">
+            <a class="brand py-3" href="${ctx}/"><img src="${ctx}/img/favicon.svg" alt="">UTEExpress</a>
+            <button class="btn btn-line d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false">Menu</button>
+            <div class="collapse navbar-collapse" id="siteNav">
+                <ul class="navbar-nav ms-lg-3 me-auto">
+                    <li class="nav-item"><a class="nav-link ${path == '/tracking' ? 'active' : ''}" href="${ctx}/tracking">Tra cứu</a></li>
+                    <li class="nav-item"><a class="nav-link ${path == '/pricing' ? 'active' : ''}" href="${ctx}/pricing">Bảng giá</a></li>
+                    <li class="nav-item"><a class="nav-link ${path == '/branches' ? 'active' : ''}" href="${ctx}/branches">Bưu cục</a></li>
+                </ul>
+                <div class="d-flex gap-2 pb-3 pb-lg-0">
+                    <c:choose>
+                        <c:when test="${empty me}">
+                            <a class="btn btn-line" href="${ctx}/login">Đăng nhập</a>
+                            <a class="btn btn-primary" href="${ctx}/register">Đăng ký</a>
+                        </c:when>
+                        <c:otherwise><a class="btn btn-primary" href="${ctx}/dashboard">Vào trang làm việc</a></c:otherwise>
+                    </c:choose>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<main>
