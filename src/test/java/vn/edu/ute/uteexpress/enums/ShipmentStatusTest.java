@@ -31,4 +31,15 @@ class ShipmentStatusTest {
         assertTrue(ShipmentStatus.CANCELLED.isFinished());
         assertFalse(ShipmentStatus.DELIVERY_FAILED.isFinished());
     }
+        @Test
+    void failedDeliveryCanBeReturned() {
+        assertTrue(ShipmentStatus.OUT_FOR_DELIVERY.canTransitionTo(ShipmentStatus.DELIVERY_FAILED));
+        assertTrue(ShipmentStatus.DELIVERY_FAILED.canTransitionTo(ShipmentStatus.RETURNING));
+        assertTrue(ShipmentStatus.RETURNING.canTransitionTo(ShipmentStatus.RETURNED));
+    }
+
+    @Test
+    void failedDeliveryCanBeReassigned() {
+        assertTrue(ShipmentStatus.DELIVERY_FAILED.canTransitionTo(ShipmentStatus.DELIVERY_ASSIGNED));
+    }
 }
