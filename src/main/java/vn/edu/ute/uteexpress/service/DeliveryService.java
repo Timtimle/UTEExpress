@@ -98,7 +98,7 @@ public class DeliveryService {
     public void complete(Long id, MultipartFile proof, UserPrincipal principal) {
         Shipment s = deliveryTask(id, principal);
         User shipper = s.getDeliveryShipper();
-        String description = "Giao hàng thành công cho " + s.getReceiverName();
+        String description = "Giao hàng thành công cho " + ViewUtils.maskName(s.getReceiverName());
         long collected = s.getAmountToCollect();
         if (collected > 0) {
             description += ", đã thu " + ViewUtils.money(collected);
